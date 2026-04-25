@@ -1,16 +1,98 @@
-# countrylist
+# 🌍 Country List App
 
-A new Flutter project.
+A Flutter application that displays a list of countries with their flags using the [REST Countries API](https://restcountries.com/).
+
+## Features
+
+- Fetches all countries with flags from REST Countries API
+- Search countries by name in real-time
+- Pull-to-refresh support
+- Clean gradient AppBar UI
+
+## Architecture
+
+This project follows a **BLoC (Business Logic Component)** pattern:
+# 🌍 Country List App
+
+A Flutter application that displays a list of countries with their flags using the [REST Countries API](https://restcountries.com/).
+
+## Features
+
+- Fetches all countries with flags from REST Countries API
+- Search countries by name in real-time
+- Pull-to-refresh support
+- Clean gradient AppBar UI
+
+## Architecture
+
+This project follows a **BLoC (Business Logic Component)** pattern:
+
+```
+lib/
+├── bloc/
+│   ├── country_bloc.dart       # Handles FetchCountry & SearchCountry events
+│   ├── country_event.dart      # FetchCountry, SearchCountry
+│   └── country_state.dart      # CountryInitial, CountryLoading, CountryLoaded, CountryError
+├── data/
+│   ├── model/
+│   │   └── country_model.dart  # CountryModel, Flags, Name
+│   └── repository/
+│       └── country_repository.dart  # API calls via http
+├── presentation/
+│   └── country_screen.dart     # Main UI screen
+└── main.dart
+```
+
+## Dependencies
+
+| Package | Purpose |
+|---|---|
+| `flutter_bloc` | State management |
+| `equatable` | Value equality for BLoC states/events |
+| `http` | REST API calls |
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+## API
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Uses `https://restcountries.com/v3.1/all?fields=name,flags` to fetch country names and flag images.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib/
+├── bloc/
+│   ├── country_bloc.dart       # Handles FetchCountry & SearchCountry events
+│   ├── country_event.dart      # FetchCountry, SearchCountry
+│   └── country_state.dart      # CountryInitial, CountryLoading, CountryLoaded, CountryError
+├── data/
+│   ├── model/
+│   │   └── country_model.dart  # CountryModel, Flags, Name
+│   └── repository/
+│       └── country_repository.dart  # API calls via http
+├── presentation/
+│   └── country_screen.dart     # Main UI screen
+└── main.dart
+```
+
+## Dependencies
+
+| Package | Purpose |
+|---|---|
+| `flutter_bloc` | State management |
+| `equatable` | Value equality for BLoC states/events |
+| `http` | REST API calls |
+
+## Getting Started
+
+```bash
+flutter pub get
+flutter run
+```
+
+## API
+
+Uses `https://restcountries.com/v3.1/all?fields=name,flags` to fetch country names and flag images.
